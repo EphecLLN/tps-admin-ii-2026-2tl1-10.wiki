@@ -17,10 +17,9 @@ Une fois cela fait il affiche le message "Hello from Docker!", signifiant que l'
 
 Dans la console l’ensemble des résultats est le suivant : 
 
-![Hello world avec l'image hello_world](/TP1/pictures/1.1%20hello_world.png)
+<img width="1521" height="1043" alt="1 1 hello_world" src="https://github.com/user-attachments/assets/5e4008b2-672f-4d2b-ae09-1c05a5e838fa" />
 
 ### 1.2.  Observer un container
-
 
 Retrouvez les informations suivantes sur le container lancé précédemment : 
 1. Quel est son identifiant ? 
@@ -47,7 +46,7 @@ La commande exécutée par le container est : `/hello`
 
 Oui, depuis l'application nous pouvons observer dans l'interface des containers avec les mêmes informations observés depuis le terminal. 
 
-![Interface de docker desktop](/TP1/pictures/1.2%20docker_desktop.png)
+<img width="2421" height="184" alt="1 2 docker_desktop" src="https://github.com/user-attachments/assets/899bd73b-7270-4840-946a-e7c61afcffa4" />
 
 ### 1.3. Les images 
 
@@ -157,7 +156,7 @@ Documentez ici la réalisation des exercices, via des explications et des snapsh
 #### Partie 1 : Trouver l'image 
 On a d'abord tapé sur internet, image apache server, cela m'a ensuite redirigé vers dockerhub, où on a trouvé que le nom de l'image recherché est `httpd`.
 
-![Site DockerHub avec l'image](/TP1/pictures/4.1%20image%20apache.png) 
+<img width="2296" height="167" alt="4 1 image apache" src="https://github.com/user-attachments/assets/366e9271-6d02-4f92-a9b6-dcfd2e26476b" />
 
 #### Partie 2 : Démarrer le container sur l'image de apache + 2 ème virtual host
 On souhaite d'ici la suite de cette exercice avoir 2 virtual host avec des port différents il nous faut pour cela configurer les ports avec l'option `p`, que l'on met 2 fois pour configurer 2 virtualhosts :
@@ -167,7 +166,7 @@ On souhaite d'ici la suite de cette exercice avoir 2 virtual host avec des port 
 L'image est ensuite téléchargé et nous avons créer le conteneur avec l'image de apache. 
 
 En allant sur le localhost on a bien la page : 
-![Localhost par défaut avec apache](/TP1/pictures/4.1%20localhost.png)
+<img width="2559" height="1392" alt="4 1 localhost perso port80" src="https://github.com/user-attachments/assets/5332300b-a048-4f9c-9977-c2d66bcb75c3" />
 
 #### Partie 3 : Création des pages d’accueils personnalisées  
 Avec apache le ficher de la page d’accueil `index.html` se trouve dans `/usr/local/apache2/htdocs`, On crée 2 dossier avec un pour chaque site pour y stocker la page d’accueil pour chaque site respectif. 
@@ -199,10 +198,10 @@ Listen 8080
 Une fois cela fait on va sur le localhost des 2 ports, et on retrouve bien la page personnalisé avec les 2 ports : 
 
 Port 80 : 
-![Localhost port 80](/TP1/pictures/4.1%20localhost%20perso%20port80.png)
+<img width="2559" height="1392" alt="4 1 localhost perso port8080" src="https://github.com/user-attachments/assets/974902c7-7c61-46cf-81f9-b71d45f7c39d" />
 
 Port 8080 :
-![Localhost port 8080](/TP1/pictures/4.1%20localhost%20perso%20port8080.png) 
+<img width="2559" height="1390" alt="4 1 localhost" src="https://github.com/user-attachments/assets/28ec03e7-2255-4bdb-8748-f4f4cc122db9" />
 
 #### Partie 4 : Réalisation de l'image personnalisée avec le DockerFile
 On prépare un dossier nommée `apache-auto`, dedans on met un dossier site1 et site2 avec leur index.html respectif pour chacune des pages des 2 ports. A la racine on met le dockerfile ainsi que le ficher de config. 
@@ -302,7 +301,7 @@ On repère sur la capture wireshark :
 - Protocol : DNS
 - Info : Standard Query "apple.com"
 
-![Caputre wireshark de la configuration](/TP1/pictures/4.2%20Wireshark.png)
+<img width="3072" height="1824" alt="4 2 Wireshark" src="https://github.com/user-attachments/assets/ad08e2f4-279b-4f2a-8db3-33b8b6ad3ea3" />
 
 ### 4.3. Container avec script Python
 Pour afficher la date avec python, on crée un dossier contenant le script python affichant la date avec son dockerfile.
@@ -327,4 +326,4 @@ CMD ["python", "date.py"]
 On copie ensuite le script python de la machine hôte vers le conteur, puis avec la commande `CMD`, on ordonne à notre conteneur d'exécuter le ficher `date.py` avec python. L'utilisation de cette commande permets aussi d'éteindre le conteneur dès que le script a été exécutée. 
 
 A l'exécution on retrouve bien la date d'aujourd'hui avec l'heure d'exécution : 
-![Script avec date et heure d'aujourd'hui](/TP1/pictures/4.3%20date.png)
+<img width="652" height="58" alt="4 3 date" src="https://github.com/user-attachments/assets/5afe8442-5dbc-4661-8570-6dcf8fec816d" />
