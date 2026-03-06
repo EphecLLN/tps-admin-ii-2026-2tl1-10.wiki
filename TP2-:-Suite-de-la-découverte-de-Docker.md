@@ -14,6 +14,7 @@ Lors d'un ```docker run``` :
 
 Quelles sont les différences entre les deux types de volumes utilisés ici ?  Dans quel cas utiliser l'un plutôt que l'autre? 
 
+
 Le bind mount connecte directement le container où s’exécute l'image, à l'ordinateur hôte. Dans la source lors du montage du stockage, on a choisis un chemin de l'ordinateur, hôte on a récupérer le chemin du répertoire où l'on exécute la commande de montage. Avec le bind mount les modifications faites sur la machine hôte, sont prises en compte par le container et met à jour le site. 
 
 Le volume docker lui, est une sorte de stockage virtuelle pour docker que les containers peuvent utiliser. C'est un stockage uniquement accessible sur des container, contrairement au bind mount il n'accède pas à un chemin de la machine hôte, mais au stockage qui a été crée. Avec ceci, plusieurs containers peuvent travailler sur le même stockage, ce qui fait qu'on retrouve les mêmes fichiers sur tous les containers utilisant le même volume, comme dans le cas du serveur sur le port 80 et 81 qui utilisent le même volume.
@@ -66,21 +67,21 @@ Ici nous avons créer un réseau à part du réseau par défaut du bridge, contr
 1. Qu'avez-vous observé lors de cette première expérience avec Docker Compose ?  Faites un court bilan sur base de screenshots. 
 
 Lors de l'exécution de la commande ```docker compose up```, on remarque dans le terminal qu'il y a le nom des 2 conteurs crée d'un coup avec le compose. Il y a toutes les commandes des 2 conteneurs qui sont réunis au même endroit, nous avons crée 2 conteneurs en même temps avec toute leur architecture configuré. 
-![Extrait du compose up](/TP2/pictures/compose.png)
+<img width="1211" height="732" alt="compose" src="https://github.com/user-attachments/assets/84bdd09a-b53e-4e22-bd93-307df3715df1" />
 
 On retrouve bien leur volume commun, leur network a eux et leur image. 
 
 **Containers du compose up**
 
-![Containers du compose up](/TP2/pictures/compose-containers.png)
+<img width="1074" height="127" alt="compose-containers" src="https://github.com/user-attachments/assets/75377cd2-0603-4628-8d26-88704d0c86f9" />
 
 **Network du compose up**
 
-![Network du compose up](/TP2/pictures/compose-networks.png)
+<img width="396" height="139" alt="compose-networks" src="https://github.com/user-attachments/assets/e9356aed-fcd1-44fc-b5f3-009a22dff0b6" />
 
 **Volume du compose up**
 
-![Volume du compose up](/TP2/pictures/compose-volumes.png)
+<img width="324" height="80" alt="compose-volumes" src="https://github.com/user-attachments/assets/c7ffe1ac-c35e-41cd-b389-792165e753c2" />
 
 Avec le même volume partagés par ces 2 conteneurs, il y a bien la même page web modifié sur les 2 ports, et en faisant un ping entre eux, il communiquent sans problèmes tout en utilisant leur nom de containers.
 
@@ -99,17 +100,18 @@ Avec le même volume partagés par ces 2 conteneurs, il y a bien la même page w
 
  L'infrastructure est bien conforme à ce qui était attendu, afin de pouvoir vérifier ceci, il a fallu : 
  - Vérifier que les 3 containers sont bien crées : 
-![Vérification des containers](/TP2/pictures/4.1%20containers.png)
+<img width="1109" height="85" alt="4 1 containers" src="https://github.com/user-attachments/assets/77d32c6c-c5bb-4ebe-b054-c41708ecf71e" />
  - Vérifier que les 2 réseaux sont bien crées : 
-![Vérification des réseaux](/TP2/pictures/4.1%20networks.png)
+<img width="1096" height="143" alt="4 1 networks" src="https://github.com/user-attachments/assets/a9732ece-6fd8-4b7f-806f-672d53fa2902" />
  - Vérifier que les 2 volumes sont bien crées : 
-![Vérification des volumes](/TP2/pictures/4.1%20volume.png)
+<img width="1092" height="103" alt="4 1 volume" src="https://github.com/user-attachments/assets/652e2d31-68cb-4067-82b6-b24c93d9ea96" />
  - Tester le volume docker des containersA et B en créant un ficher dans le volume partagé du containerA et vérifier qu'il existe bien dans le containerB : 
-![Test volume docker](/TP2/pictures/4.1%20test_volume.png)
+<img width="1199" height="70" alt="4 1 test_volume" src="https://github.com/user-attachments/assets/d3e78ea8-fcf4-41cb-a2c1-286e3c8981de" />
  - Tester que les containers puissent communiquer entre eux, et qu'ils soient bien isolés (communication possible entre A et B, et C et B, mais pas possible pour A et C car réseau pas en commun) :
-![Test ping docker](/TP2/pictures/4.1%20networks_test.png)
+<img width="1201" height="447" alt="4 1 networks_test" src="https://github.com/user-attachments/assets/0d765d71-606a-4b78-99fe-c346fc3cc104" />
  - Tester que le bind mount fonctionne en vérifiant la présence du src, sur l'ordinateur hôte
-![Test bind mount docker](/TP2/pictures/4.1%20test_bind_mount.png)
+<img width="923" height="33" alt="4 1 test_bind_mount" src="https://github.com/user-attachments/assets/1226efdc-d85f-4995-a296-fbafde639b36" />
+
 ### 4.2. Exemple du cours théorique
 
 1. Dans cette infrastructure, comment les données sont-elles partagées?  Via des Bind Mounts ou des Volumes?  Pourquoi ? 
@@ -129,13 +131,13 @@ Le container DB est un serveur de base de donnés, qui est connecté au réseau 
 Oui l'infrastructure est conforme a ce qui était attendu, pour le valider : 
 
 - Vérification de bon attributions des ports, on vérifie que le port 3000 de l'hôte est bien relié au port 80 du container :
-![Vérification ports](/TP2/pictures/4.2%20services.png)
+<img width="1319" height="50" alt="4 2 services" src="https://github.com/user-attachments/assets/6cbec61d-a4d8-4fc3-b47a-044ec95e1cb4" />
 - Vérification du bind mount, on vérifie que le ficher hôte existe bien dans le container (dossier `/app` dans le container) :
-![Vérification bind mount](/TP2/pictures/4.2%20bind-mount.png)
+<img width="1354" height="37" alt="4 2 bind-mount" src="https://github.com/user-attachments/assets/b40045eb-a341-4e11-8562-66ba8d23cc93" />
 - Vérification du volume docker, on vérifie que le volume du container db existe bien et qu'il bien attaché à la DB : 
-![Vérification volume docker](/TP2/pictures/4.2%20volume.png)
+<img width="1733" height="39" alt="4 2 volume" src="https://github.com/user-attachments/assets/c22a0a87-eef6-457d-9cb0-ec2e5d85c186" />
 - Vérification du réseau, on fait un ping du container web vers le container db : 
-![Vérification réseau](/TP2/pictures/4.2%20ping.png)
+<img width="1427" height="139" alt="4 2 ping" src="https://github.com/user-attachments/assets/6f9bfd9f-9f8f-4eaf-9225-6b8f0df0bba0" />
 
 ### 4.3. Exemple du tutoriel Docker
 
