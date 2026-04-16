@@ -100,7 +100,7 @@ Pour le 2ème compte c'est le même principe on change juste l’identifiant pou
 
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
 
-![1 er résultat MxToolBox](../TP7/pictures/1.%201er%20MxToolBox.png)
+<img width="605" height="246" alt="1  1er MxToolBox" src="https://github.com/user-attachments/assets/6b09c15f-d9e3-4592-8c2d-c7c3ba54e45c" />
 
 ### Réponses aux questions
 
@@ -118,7 +118,6 @@ On peut trouver l'ensemble de ces dossiers ici :
 
 # 2. Sécurisation du service mail
 
-
 ## 2.1. Analyse du chiffrement TLS
 
 ### Réponses aux questions
@@ -131,7 +130,7 @@ On avoir 2 ports pour le chiffrement du mail avec 2 types de TLS :
 
 - Analysez votre capture WiresharkDémarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.  
 
-![Analyse Wireshark](../TP7/pictures/2.1%20Wireshark.png)
+<img width="3072" height="1816" alt="2 1 Wireshark" src="https://github.com/user-attachments/assets/8f376be1-2fe5-4650-93f6-619685bdfb71" />
 
 L'analyse du trafic avec Wireshark, nous démonotre que la communication entre le client de messagerie (Thunderbird) et le serveur mail est bien sécurisée de bout en bout grâce au protocole TLS :
 - **Établissement de la connexion sécurisée (Le Handshake)** : On voit l'échange intial permettant de négocier le chiffrement, à la ligne `14`, le client (IP locale) envoie un `Client Hello` en TLSv1.3 à destination du serveur, indiquant qu'il souhaite discuter avec `mail.l1-10.ephec-ti.be`
@@ -194,8 +193,7 @@ Pour pouvoir mettre en place ce chiffrement avec Thunderbird il faut :
 
 Documentez et commentez le résultat MXToolbox de cette étape.  
 
-![2ème résultat MXToolbox](../TP7/pictures/2.2.1%202ème%20MxToolBox.png)
-
+<img width="605" height="339" alt="2 2 1 2ème MxToolBox" src="https://github.com/user-attachments/assets/a252291a-5337-4976-88a5-2ce6274dd67f" />
 - Les 2 lignes vertes en bas du tableau confirment que c'est la mise en place des records est un succès, l'adresse IP du serveur (`91.134.138.155`) pointe bien en *Reverse DNS* (PTR) vers le nom de domaine complet (`mail.l1-10.ephec-ti.be`), et inversement. L'identité du serveur est donc vérifiée et valide
 - Les erreurs que l'on peut apercevoir sont des **faux positifs** liés à la robustesse de la sécurité du serveur. Le module de sécurité a volontairement coupé la connexion car le robot de MXToolbox s'est comporté comme un spammeur en essayant d'envoyer des commandes avant même que le serveur n'ai eu le temps de faire le *SMTP greeting*.
 - C'est donc pas sécurité que le serveur n'a pas répondu.
@@ -204,7 +202,7 @@ Documentez et commentez le résultat MXToolbox de cette étape.
 
 - Documentez et commentez le résultat MXToolbox de cette étape.  
 
-![Résultat SPF](../TP7/pictures/2.2.2%20Résultat%20SPF.png)
+<img width="605" height="358" alt="2 2 2 Résultat SPF" src="https://github.com/user-attachments/assets/d4ace77d-650b-4c16-8470-7b81a7d14b20" />
 
 Sur ce résultat on retrouve : 
 - **Le succès de la validation** : Avec `Result code: pass`, on a la preuve que le serveur de test à réussi à interroger le serveur DNS, et à lire l’enregistrement TXT. 
@@ -212,7 +210,7 @@ Sur ce résultat on retrouve :
 
 - Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
 
-![Résultat envoi email vers une adresse extérieure](../TP7/pictures/2.2.2%20Envoi%20SPF.png)
+<img width="2128" height="45" alt="2 2 2 Envoi SPF" src="https://github.com/user-attachments/assets/9f65cae9-d342-4bdb-b684-6c27b55cb231" />
 
 ### 2.2.3. DKIM
 
@@ -235,11 +233,11 @@ Ensuite on copie le texte que nous avons récupéré, pour le mettre dans le fic
 
 - Validez cette configuration en montrant un en-tête de mail
 
-![En tête avec signature DKIM](../TP7/pictures/2.2.3%20DKIM.png)
+<img width="1084" height="217" alt="2 2 3 DKIM" src="https://github.com/user-attachments/assets/4a178f31-aa0f-4b0f-a0b9-2d7694d48c51" />
 
 - Montrez et commentez le résultat de l'analyse DKIM Validator. 
 
-![Résultat DKIM Validator](../TP7/pictures/2.2.4%20score%20spamassasin-3.png)
+<img width="605" height="90" alt="2 2 4 score spamassasin-3" src="https://github.com/user-attachments/assets/13f95afb-d962-4ebc-a5d4-336294a50e65" />
 
 ### 2.2.4. DMARC
 
@@ -249,7 +247,7 @@ Le DMARC se met tout simplement en place, en ajoutant une ligne pour DMARC à la
 
 `_dmarc  IN      TXT     "v=DMARC1; p=none; rua=mailto:admin@l1-10.ephec-ti.be;"`
 
-![Résultat DMARC](../TP7/pictures/2.2.4%20Résultat%20DMARC.png)
+<img width="1542" height="50" alt="2 2 4 Résultat DMARC" src="https://github.com/user-attachments/assets/b8089a81-f9c9-4220-86bb-d1d424bb99d5" />
 
 Le résultat du DMARC nous révèle que : 
 - **La Validation a fonctionné** (`dmarc=pass`) : Le serveur a vérifié l'alignement SPF et/ou DKIM du message entrant et confirme que l'e-mail est légitime et correspond bien au domaine expéditeur.
@@ -260,9 +258,9 @@ Le résultat du DMARC nous révèle que :
 
 Dans notre cas on a obtenus un score de 0.208, ce qui représente un très bon score (l'objectif est d'avoir le score le plus faible possible, voir un score négatif). La raison pour laquelle nous n'avons pas 0 mais 0.2 est dû au fait que le mail de test qui a été envoyé ici, est un mail très court, ne contenant pas de vrai sujet ou de formatage HTMl (cela fait que ça ajoute des micro-pénalités appelées `MISSING_SUBJECT` ou `EMPTY_MESSAGE`).
 
-![Résultat 1 de spamassassin](../TP7/pictures/2.2.4%20score%20spamassasin-1.png)
-![Résultat 2 de spamassassin](../TP7/pictures/2.2.4%20score%20spamassasin-2.png)
-![Résultat 3 de spamassassin](../TP7/pictures/2.2.4%20score%20spamassasin-3.png)
+<img width="605" height="302" alt="2 2 4 score spamassasin-1" src="https://github.com/user-attachments/assets/6f05498b-dc37-427c-b588-2d90979d77b0" />
+<img width="605" height="192" alt="2 2 4 score spamassasin-2" src="https://github.com/user-attachments/assets/1b265140-0f96-4d51-93f3-511d7588e8fd" />
+<img width="605" height="90" alt="2 2 4 score spamassasin-3" src="https://github.com/user-attachments/assets/13f95afb-d962-4ebc-a5d4-336294a50e65" />
 
 Afin d'optimiser le score SpamAssassin il faut : 
 1. Avoir un SPF, DKIM et DMARC valides (ce qui a été fait au cours de cette étape `2.2`)
@@ -295,7 +293,7 @@ En écrivant un mail normal, très court et avec un objet très court, le mail a
 
 C'est avec un mail suspect que l'on va voir SpamAssassin à l'action. On a écrit un mail contenant une chaîne de caractère tous mélangés qui est appelée ici le **GTUBE**, une chaîne de caractère volontairement étrange qui est utilisé pour tester le bon fonctionnement du système antispam. Ici c'est sans appel, dès la réception du mail, il est directement placé dans les spams. Cette fois-ci si on regarde le code source pour ce mail, on observe bien des traces de SpamAssassin, avec des lignes qui commencent par `X-Spam`. Et on observe un score très élevée, ce qui est indique que le mail est détecté comme étant du spam. 
 
-![Mail étant détecté comme du spam](../TP7/pictures/2.3%20Mail%20spam.png)
+<img width="605" height="468" alt="2 3 Mail spam" src="https://github.com/user-attachments/assets/7c31a7b4-ef15-4da2-9a41-4938492654e5" />
 
 # 3. Serveur mail secondaire (bonus)
 Si vous avez mis en place un serveur mail secondaire, documentez la configuration choisi
