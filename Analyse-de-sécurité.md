@@ -65,7 +65,9 @@ Nous avons fait en sorte de concevoir une architecture qui puisse répondre aux 
 - **Renforcement de la sécurisation de Swarm** : Vu qu'un accès malveillant aux nœuds Managers provoque un impact critique sur l'infrastructure, il est prioritaire de renforcer sa sécurisation. Il faut les configurer pour qu'aucune tâches applicative puisent tourner pour garantir la stabilité, et isoler les processus vitaux du cluster.
 - **Rate Limiting** : Il est facile de faire plein de requêtes d'affilié avec de simple commandes, il convient donc de bien la mettre en place et de bien la configurer, pour permettre de laisser passer uniquement un nombre raisonnable de requêtes. Il est important pour que les services ne soient pas saturé, et garantir que les services resterons disponibles.
 - **Isolation réseau** : Il faut absolument utiliser des réseaux multiples et séparer la zone exposé, pour ne pas exposer les données sensibles à la vue de tous. On utilise donc des réseaux `overlay` afin que les communications internes ne fuitent pas sur l'hôte physique.
+
 **Risques résiduels  :**
+
 - *Piratage d'un compteur utilisateur* : Bien que des mécanismes de protection soient utilisés, il y a toujours un risque que les accès se fassent voler notamment via du phshing. Un employé pourrait croire qu'il a reçu un mail légitime alors que non, et ces identifiants se retrouvent volé, et la personne malveillante derrière ce mail peut entrer. 
 - *Vulnérabilités logicielles (Zero-day)* : Il y a toujours un certain risque qu'une faille apparaisse dans l'image d'un des conteurs, et ouvrent des vulnérabilités que les pirates pourraient utiliser pour s'introduire. 
 
