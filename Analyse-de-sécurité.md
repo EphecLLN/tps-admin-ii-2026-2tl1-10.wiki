@@ -10,14 +10,18 @@ Pour la réalisation, l'IA Gemni 3.1 Pro a été utilisée, notamment pour l'aid
 ---
 ## 1.  Présentation de l'infrastructure sécurisée
 ### 1.1. Schéma réseau
+
 <img width="1430" height="1360" alt="image" src="https://github.com/user-attachments/assets/d4818ae9-65aa-4804-ac1b-73e99874168f" />
+
 ### 1.2. Justification du schéma
+
 Nous avons fait en sorte de concevoir une architecture qui puisse répondre aux contraintes de la haute disponibilité (HA) ainsi que de la montée en charge. En plus de cet enjeu, nous avons également dû penser à la sécurité en appliquant les règles de sécurité importante au sein d'une architecture, que nous détaillerons ci-dessous. 
 - **Haute Disponibilité (Docker Swarm)** : Afin d'assurer un déploiement de services efficace, avec de bonnes performances, nous assurons ce déploiement avec Docker Swarm. Cela implique que notre infrastructure est basé sur un cluster de nœuds (avec des Managers et des Workers), et aussi d'utiliser le load balancer de swarm qui permet de s'assurer de la transmission des requêtes. Le principe de ce load balancer est qui si un nœud tombe, alors les requêtes seront redirigé vers un autre nœud fonctionnel, cela permet de garantir une meilleur disponibilité.
 - **Isolation par Microservices** : On a divisé l'API monolithique, et utilisé Nginx pour qu'il agisse comme une API Gateway. Il se charge ainsi de faire le routage vers les conteneur adapté en fonction de son endpoint (ex : `/api/products/`, `/api/products`, etc.). Cette API permet ainsi de limiter la compromission d'un service sur le reste du backend, si par exemple un service tombe, l'API Gateway pourra le voir et rediriger ailleurs et interrompre le trafic vers le service en panne. 
 - **Protection contre les abus** : Il a fallu également prévoir un système qui permet de se protéger contre un nombre de requête abusif. Pour cela on utilise aussi nginx qui contient une option permettant de limiter le nombre de requêtes par minute. Grâce à ça, cela permet de protéger infrastructure des attaques par déni (DDoS), et une utilisation abusive qui pourraient mener à faire planter des services de l'infrastructure.
 - **Délégation et Cache (CDN & Redis)** : En plus d'assurer un déploiement efficace, il faut que les données chargent rapidement, on utilise donc un cache avec Redis. Son utilisation permet de ne pas surcharger la base de données MySQL, et de stocker de côté des données fréquemment utilisé pour permettre un chargement rapide. Quant au trafic, il faut réduire la surface d'exposition du serveur web sur internet, l'outil permettant de faire cette tâche est Gcore il se charge d'absorber le trafic statique en périphérie, pour limiter l'exposition et assurer une meilleur sécurité. 
 - **Découplage Asynchrone** : Gérer de grosses requêtes en même temps risque d'impacter les performances, et la disponibilité des services. Pour cela l'infrastructure prévoit des filles d'attentes à travers un Message Broker (ici RabbitMQ). Avec ça, les calculs les plus lourds n'impacteront pas les requêtes HTTP, elles seront placés dans une file d'attente et pris en charge par le service adapté. 
+
 ### 2.1. Identification et description des flux
 
 | Source                    | Destination               | Protocole | Port             | Sens            | Justification                                                                                         |
