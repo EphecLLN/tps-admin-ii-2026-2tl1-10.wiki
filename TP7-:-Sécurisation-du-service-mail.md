@@ -194,8 +194,11 @@ Pour pouvoir mettre en place ce chiffrement avec Thunderbird il faut :
 Documentez et commentez le résultat MXToolbox de cette étape.  
 
 <img width="605" height="339" alt="2 2 1 2ème MxToolBox" src="https://github.com/user-attachments/assets/a252291a-5337-4976-88a5-2ce6274dd67f" />
+
 - Les 2 lignes vertes en bas du tableau confirment que c'est la mise en place des records est un succès, l'adresse IP du serveur (`91.134.138.155`) pointe bien en *Reverse DNS* (PTR) vers le nom de domaine complet (`mail.l1-10.ephec-ti.be`), et inversement. L'identité du serveur est donc vérifiée et valide
+
 - Les erreurs que l'on peut apercevoir sont des **faux positifs** liés à la robustesse de la sécurité du serveur. Le module de sécurité a volontairement coupé la connexion car le robot de MXToolbox s'est comporté comme un spammeur en essayant d'envoyer des commandes avant même que le serveur n'ai eu le temps de faire le *SMTP greeting*.
+
 - C'est donc pas sécurité que le serveur n'a pas répondu.
 
 ### 2.2.2. SPF
