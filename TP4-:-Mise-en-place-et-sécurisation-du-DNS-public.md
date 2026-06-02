@@ -172,10 +172,15 @@ Pour valider ceci on fait un dig :
 
 - Indiquez le screenshot avec l'état de validation Zonemaster
 <img width="1170" height="1351" alt="1 4 Zonemaster" src="https://github.com/user-attachments/assets/81d4cd1f-0080-468f-bea2-d415786dffba" />
+
 - Expliquez avec vos mots ce que signifie chaque test
+
   - **System / Basic / Syntax / Consistency (Tout en vert)** : Ces tests vérifient les fondations, et confirment que les DNS répond bien aux requêtes, que la syntaxe du fichier de zone ne contient aucune faute, et que les numéros de série (SOA) sont cohérents.
+
   - **Connectivity (2 Avertissements oranges)** : Zonemaster vérifie ici la Diversité des AS et la Diversité des préfixes IP. En clair, Internet exige que les serveurs DNS d'un domaine ne soient pas tous au même endroit géographique ou chez le même fournisseur pour éviter les pannes. Vu qu'on a un seul VPS (chez un fournisseur), Zonemaster nous avertit que nous avons un "point de défaillance unique".
+
   - **Dnssec (A Avertissement orange)** : DNSSEC est une couche de sécurité avancée qui ajoute des signatures cryptographique aux réponse DNS pour éviter le piratage. On ne l'a pas encore configurée, d'où l'avertissement.
+
   - **Delegation (1 Erreur rouge)** : C'est la seul vraie erreur du test, les standards d'Internet (RFC) exigent qu'un domaine possède au minimum 2 serveurs de noms (un primaire et secodnaire) pour être tolérant aux pannes. Dans le fichier, il n'y a que la déclaration de `ns1`.
 
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
