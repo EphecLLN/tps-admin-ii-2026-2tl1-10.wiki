@@ -40,13 +40,9 @@ Il faut utiliser les commandes de promotion et de rétrogradation depuis un mana
 - Quelles commandes `docker node `sont disponibles, et lesquelles pourraient vous être utiles ?
 
 On peut voir des commandes utiles avec l'aide `docker node --help`, parmi-elles les plus utiles sont : 
-
     - `docker node ls` : Voir l'état du cluster (qui est manager, qui est *Ready* ou *Down*)
-
     - `docker node inspect <node>` : Pour voir les détails techniques d'une machine
-
     - `docker node rm <node>` : Pour retirer proprement une machine du cluster
-
     - `docker node update --availability drain <node>` : Vider une machine de tous les containers, utilise pour exemple faire une maintenance sur une machine.
 
 ### 1.3.3 Docker service
